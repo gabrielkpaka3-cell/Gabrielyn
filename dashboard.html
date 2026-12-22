@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Financial Dashboard | GABRIELYN D.T.</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="dashboard-layout">
+      <!-- =====================================
+         SIDEBAR
+    ====================================== -->
+
+      <aside class="sidebar">
+        <div class="sidebar-logo">GDT</div>
+
+        <h2>GABRIELYN D.T.</h2>
+        <p>FINANCIAL SYSTEM</p>
+
+        <nav>
+          <button class="nav-button active" data-section="overview">
+            Dashboard
+          </button>
+
+          <button class="nav-button" data-section="received">
+            Money Received
+          </button>
+
+          <button class="nav-button" data-section="used">Money Used</button>
+
+          <button class="nav-button" data-section="transactions">
+            Transactions
+          </button>
+
+          <button class="nav-button boss-only" data-section="approvals">
+            Approvals
+          </button>
+
+          <button class="nav-button boss-only" data-section="reports">
+            Reports
+          </button>
+
+          <button class="nav-button boss-only" data-section="openingBalances">
+            Opening Balances
+          </button>
+
+          <button class="nav-button" data-section="settings">Settings</button>
+        </nav>
+
+        <button id="logoutButton" class="logout-button">Logout</button>
+      </aside>
+
+      <!-- =====================================
+         MAIN DASHBOARD
+    ====================================== -->
+
+      <main class="dashboard-main">
+        <!-- HEADER -->
+
+        <header class="dashboard-header">
+          <div>
+            <h1 id="welcomeMessage">Welcome</h1>
+            <p>Financial Management Overview</p>
+          </div>
+
+          <div class="user-information">
+            <span id="userName">User</span>
+            <small id="userRole">Account</small>
+          </div>
+        </header>
+
+        <!-- =====================================
+             DASHBOARD OVERVIEW
+        ====================================== -->
+
+        <section id="overview" class="dashboard-section">
+          <h2>Financial Overview</h2>
+
+          <div class="balance-grid">
+            <div class="balance-card">
+              <h3>USD Balance</h3>
+              <p id="usdBalance">$0.00</p>
+            </div>
+
+            <div class="balance-card">
+              <h3>LRD Balance</h3>
+              <p id="lrdBalance">L$0.00</p>
+            </div>
+
+            <div class="balance-card">
+              <h3>Pending Approvals</h3>
+              <p id="pendingRequests">0</p>
+            </div>
+          </div>
+
+          <!-- RECENT ACTIVITIES -->
+
+          <div class="recent-activities-panel">
+            <div class="recent-activities-header">
+              <div class="recent-heading-left">
+                <div class="recent-heading-icon">↗</div>
+
+                <div>
+                  <h3>Recent Activities</h3>
+                  <p>Monitor the latest financial movements.</p>
+                </div>
+              </div>
+
+              <div class="activity-live-indicator">
+                <span></span>
+                FINANCIAL ACTIVITY
+              </div>
+            </div>
+
+            <div class="recent-activities-body">
+              <div class="activity-column-heading">
+                <span>ACTIVITY DETAILS</span>
+                <span>TRANSACTION AMOUNT</span>
+                <span>STATUS</span>
+              </div>
+
+              <div id="recentActivities">
+                <div class="activity-empty-state">
+                  <div class="activity-empty-icon">↗</div>
+
+                  <h4>No Recent Activities</h4>
+
+                  <p>
+                    Financial transactions will appear here when records are
+                    submitted and processed.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="recent-activities-footer">
+              <span>GABRIELYN D.T. FINANCIAL SYSTEM</span>
+
+              <span>Financial Activity Monitor</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================
+             MONEY RECEIVED
+        ====================================== -->
+
+        <section id="received" class="dashboard-section" hidden>
+          <div class="money-page-heading">
+            <div>
+              <span class="page-label">INCOME MANAGEMENT</span>
+
+              <h2>Money Received</h2>
+
+              <p>
+                Record and monitor all money received by Ma. Finda & Sons
+                Printing Press.
+              </p>
+            </div>
+
+            <div class="page-heading-icon received-icon">+</div>
+          </div>
+
+          <div class="money-management-grid">
+            <!-- ACCOUNTANT FORM -->
+
+            <div class="money-panel accountant-only">
+              <div class="money-panel-header">
+                <div class="money-icon received-icon">↓</div>
+
+                <div>
+                  <h2>Record Income</h2>
+                  <p>Enter new money received</p>
+                </div>
+              </div>
+
+              <form id="moneyReceivedForm" class="money-form">
+                <div class="form-group">
+                  <label for="receivedAmount"> Amount Received </label>
+
+                  <input
+                    type="number"
+                    id="receivedAmount"
+                    min="0.01"
+                    step="0.01"
+                    placeholder="0.00"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="receivedCurrency"> Select Currency </label>
+
+                  <select id="receivedCurrency" required>
+                    <option value="">Select Currency</option>
+
+                    <option value="USD">USD - US Dollar ($)</option>
+
+                    <option value="LRD">LRD - Liberian Dollar (L$)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="receivedDescription">
+                    Description (Optional)
+                  </label>
+
+                  <textarea
+                    id="receivedDescription"
+                    rows="4"
+                    placeholder="Example: Printing services, photocopying, etc."
+                  ></textarea>
+                </div>
+
+                <button
+                  type="submit"
+                  class="money-submit-button received-submit"
+                >
+                  Submit Money Received
+                </button>
+              </form>
+
+              <p id="receivedMessage"></p>
+            </div>
+
+            <!-- BOSS NOTICE -->
+
+            <div class="money-panel boss-only">
+              <div class="money-panel-header">
+                <div class="money-icon received-icon">✓</div>
+
+                <div>
+                  <h2>Income Monitoring</h2>
+                  <p>Boss financial monitoring</p>
+                </div>
+              </div>
+
+              <p>
+                All income records submitted by the Accountant will appear in
+                the financial history.
+              </p>
+
+              <p>
+                Visit the Approvals section to approve or reject pending income
+                records.
+              </p>
+            </div>
+
+            <!-- INFORMATION -->
+
+            <div class="money-panel">
+              <h3>Important Information</h3>
+
+              <ul>
+                <li>Record every payment received separately.</li>
+                <li>Select the correct currency.</li>
+                <li>USD and LRD are managed independently.</li>
+                <li>Every submission requires Boss approval.</li>
+                <li>Approved income increases the business balance.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- MONEY RECEIVED HISTORY -->
+
+          <div class="money-history">
+            <div class="history-heading">
+              <div>
+                <h2>Money Received History</h2>
+                <p>View submitted income records and their status.</p>
+              </div>
+            </div>
+
+            <div id="receivedContent">Loading records...</div>
+          </div>
+        </section>
+
+        <!-- =====================================
+             MONEY USED
+        ====================================== -->
+
+        <section id="used" class="dashboard-section" hidden>
+          <div class="money-page-heading">
+            <div>
+              <span class="page-label">EXPENSE MANAGEMENT</span>
+
+              <h2>Money Used</h2>
+
+              <p>
+                Record and monitor money used for business materials, operations
+                and other expenses.
+              </p>
+            </div>
+
+            <div class="page-heading-icon used-icon">−</div>
+          </div>
+
+          <div class="money-management-grid">
+            <!-- ACCOUNTANT EXPENSE FORM -->
+
+            <div class="money-panel accountant-only">
+              <div class="money-panel-header">
+                <div class="money-icon used-icon">↑</div>
+
+                <div>
+                  <h2>Record Business Expense</h2>
+                  <p>Submit a request to use business money</p>
+                </div>
+              </div>
+
+              <form id="moneyUsedForm" class="money-form">
+                <div class="form-group">
+                  <label for="usedAmount"> Amount to Be Used </label>
+
+                  <input
+                    type="number"
+                    id="usedAmount"
+                    min="0.01"
+                    step="0.01"
+                    placeholder="0.00"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="usedCurrency"> Select Currency </label>
+
+                  <select id="usedCurrency" required>
+                    <option value="">Select Currency</option>
+
+                    <option value="USD">USD - US Dollar ($)</option>
+
+                    <option value="LRD">LRD - Liberian Dollar (L$)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="usedPurpose">
+                    What Will the Money Be Used For?
+                  </label>
+
+                  <textarea
+                    id="usedPurpose"
+                    rows="4"
+                    placeholder="Example: Purchase of printing materials, electricity, transportation..."
+                    required
+                  ></textarea>
+                </div>
+
+                <button type="submit" class="money-submit-button used-submit">
+                  Submit Expense Request
+                </button>
+              </form>
+
+              <p id="usedMessage"></p>
+            </div>
+
+            <!-- BOSS NOTICE -->
+
+            <div class="money-panel boss-only">
+              <div class="money-panel-header">
+                <div class="money-icon used-icon">✓</div>
+
+                <div>
+                  <h2>Expense Monitoring</h2>
+                  <p>Boss financial monitoring</p>
+                </div>
+              </div>
+
+              <p>
+                All business expense requests submitted by the Accountant will
+                appear in the financial history.
+              </p>
+
+              <p>
+                Visit the Approvals section to approve or reject pending
+                expenses.
+              </p>
+            </div>
+
+            <!-- EXPENSE INFORMATION -->
+
+            <div class="money-panel">
+              <h3>Important Information</h3>
+
+              <ul>
+                <li>Record each expense separately.</li>
+                <li>Explain clearly what the money is for.</li>
+                <li>Select the correct currency.</li>
+                <li>Boss approval is required before money is deducted.</li>
+                <li>Insufficient balances cannot be approved.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- MONEY USED HISTORY -->
+
+          <div class="money-history">
+            <div class="history-heading">
+              <div>
+                <h2>Money Used History</h2>
+                <p>View submitted expense requests and their status.</p>
+              </div>
+            </div>
+
+            <div id="usedContent">Loading expenses...</div>
+          </div>
+        </section>
+
+        <!-- =====================================
+             TRANSACTIONS
+        ====================================== -->
+
+        <section id="transactions" class="dashboard-section" hidden>
+          <h2>Transaction History</h2>
+
+          <p>View submitted and processed financial records.</p>
+
+          <div class="dashboard-panel">
+            <div id="transactionContent">Loading transactions...</div>
+          </div>
+        </section>
+
+        <!-- =====================================
+             FINANCIAL APPROVALS
+        ====================================== -->
+
+        <section id="approvals" class="dashboard-section boss-only" hidden>
+          <div class="page-header">
+            <div>
+              <span class="page-label"> FINANCIAL CONTROL CENTER </span>
+
+              <h2>Financial Approvals</h2>
+
+              <p>Review and make decisions on the Accountant's submissions.</p>
+            </div>
+
+            <div class="approval-header-status">
+              <span class="status-dot"></span>
+              Approval Center
+            </div>
+          </div>
+
+          <!-- APPROVAL SUMMARY -->
+
+          <div class="approval-summary-grid">
+            <div class="approval-summary-card">
+              <div class="approval-icon income-icon">+</div>
+
+              <div>
+                <h3>Money Received</h3>
+
+                <p>Income submissions awaiting your decision.</p>
+
+                <span class="approval-category"> INCOME APPROVAL </span>
+              </div>
+            </div>
+
+            <div class="approval-summary-card">
+              <div class="approval-icon expense-icon">−</div>
+
+              <div>
+                <h3>Money Used</h3>
+
+                <p>Expense requests awaiting your decision.</p>
+
+                <span class="approval-category"> EXPENSE APPROVAL </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- INCOME APPROVALS -->
+
+          <div class="approval-panel">
+            <div class="approval-panel-header">
+              <div>
+                <h3>Money Received — Pending Approval</h3>
+
+                <p>Review income recorded by the Accountant.</p>
+              </div>
+
+              <span class="pending-badge">PENDING</span>
+            </div>
+
+            <div id="incomeApprovalContent" class="approval-list">
+              <div class="approval-empty-state">
+                <div class="empty-state-icon">✓</div>
+
+                <h4>No pending income approvals.</h4>
+
+                <p>
+                  New money received submissions from the Accountant will appear
+                  here.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- EXPENSE APPROVALS -->
+
+          <div class="approval-panel">
+            <div class="approval-panel-header">
+              <div>
+                <h3>Money Used — Pending Approval</h3>
+
+                <p>
+                  Review requests before money is deducted from the business
+                  account.
+                </p>
+              </div>
+
+              <span class="pending-badge">PENDING</span>
+            </div>
+
+            <div id="expenseApprovalContent" class="approval-list">
+              <div class="approval-empty-state">
+                <div class="empty-state-icon">✓</div>
+
+                <h4>No pending expense approvals.</h4>
+
+                <p>
+                  New money used requests from the Accountant will appear here.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================
+             FINANCIAL REPORTS
+        ====================================== -->
+
+        <section id="reports" class="dashboard-section boss-only" hidden>
+          <div class="money-page-heading">
+            <div>
+              <span class="page-label"> FINANCIAL ANALYSIS </span>
+
+              <h2>Financial Reports</h2>
+
+              <p>Generate, review and download business financial reports.</p>
+            </div>
+
+            <div class="page-heading-icon received-icon">▤</div>
+          </div>
+
+          <!-- REPORT SELECTION -->
+
+          <div class="dashboard-panel">
+            <h3>Select Reporting Period</h3>
+
+            <p>
+              Choose the reporting period and date to generate your financial
+              report.
+            </p>
+
+            <div class="form-group">
+              <label for="reportPeriod"> Report Period </label>
+
+              <select id="reportPeriod">
+                <option value="daily">Daily</option>
+
+                <option value="weekly">Weekly</option>
+
+                <option value="monthly">Monthly</option>
+
+                <option value="yearly">Yearly</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="reportDate"> Select Date </label>
+
+              <input type="date" id="reportDate" required />
+            </div>
+
+            <button
+              type="button"
+              id="generateReportButton"
+              class="primary-button"
+            >
+              Generate Report
+            </button>
+
+            <!-- REPORT DOWNLOAD BUTTONS -->
+
+            <div class="report-download-actions">
+              <button
+                type="button"
+                id="downloadPdfButton"
+                class="primary-button"
+              >
+                ↓ Download PDF
+              </button>
+
+              <button
+                type="button"
+                id="downloadExcelButton"
+                class="primary-button"
+              >
+                ↓ Download Excel
+              </button>
+            </div>
+          </div>
+
+          <!-- REPORT RESULTS -->
+
+          <div class="dashboard-panel">
+            <h3>Report Results</h3>
+
+            <div id="reportContent">
+              Select a reporting period and date to generate a financial report.
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================
+             OPENING BALANCES
+        ====================================== -->
+
+        <section
+          id="openingBalances"
+          class="dashboard-section boss-only"
+          hidden
+        >
+          <h2>Opening Balances</h2>
+
+          <p>Set the starting cash balances for the business.</p>
+
+          <div class="balance-grid">
+            <!-- USD OPENING BALANCE -->
+
+            <div class="dashboard-panel">
+              <h3>USD Opening Balance</h3>
+
+              <p>United States Dollar ($)</p>
+
+              <label for="usdOpeningAmount"> Enter USD Amount </label>
+
+              <input
+                type="number"
+                id="usdOpeningAmount"
+                min="0"
+                max="9999999999999.99"
+                step="0.01"
+                placeholder="Enter USD amount"
+              />
+
+              <p id="usdOpeningStatus">Status: Not Set</p>
+
+              <button type="button" id="saveUsdOpening" class="primary-button">
+                Save USD Balance
+              </button>
+            </div>
+
+            <!-- LRD OPENING BALANCE -->
+
+            <div class="dashboard-panel">
+              <h3>LRD Opening Balance</h3>
+
+              <p>Liberian Dollar (L$)</p>
+
+              <label for="lrdOpeningAmount"> Enter LRD Amount </label>
+
+              <input
+                type="number"
+                id="lrdOpeningAmount"
+                min="0"
+                max="9999999999999.99"
+                step="0.01"
+                placeholder="Enter LRD amount"
+              />
+
+              <p id="lrdOpeningStatus">Status: Not Set</p>
+
+              <button type="button" id="saveLrdOpening" class="primary-button">
+                Save LRD Balance
+              </button>
+            </div>
+          </div>
+
+          <!-- INFORMATION -->
+
+          <div class="dashboard-panel">
+            <h3>Important Information</h3>
+
+            <ul>
+              <li>Opening balances can only be set once.</li>
+
+              <li>Only the Boss can set opening balances.</li>
+
+              <li>USD and LRD are managed separately.</li>
+
+              <li>No currency conversion is performed.</li>
+            </ul>
+          </div>
+
+          <p id="openingBalanceMessage"></p>
+        </section>
+
+        <!-- =====================================
+             SETTINGS
+        ====================================== -->
+
+        <section id="settings" class="dashboard-section" hidden>
+          <!-- SETTINGS HEADER -->
+
+          <div class="settings-header">
+            <div>
+              <span class="settings-label"> SYSTEM CONFIGURATION </span>
+
+              <h1>Settings</h1>
+
+              <p>Manage your financial system and business information.</p>
+            </div>
+
+            <div class="settings-icon">⚙</div>
+          </div>
+
+          <!-- SYSTEM INFORMATION -->
+
+          <div class="settings-card">
+            <div class="settings-card-header">
+              <div>
+                <h2>System Information</h2>
+
+                <p>Manage your financial system details.</p>
+              </div>
+
+              <span class="settings-badge"> SYSTEM </span>
+            </div>
+
+            <div class="settings-grid">
+              <div class="settings-field">
+                <label for="systemName"> System Name </label>
+
+                <input type="text" id="systemName" readonly />
+              </div>
+
+              <div class="settings-field">
+                <label for="systemVersion"> System Version </label>
+
+                <input type="text" id="systemVersion" readonly />
+              </div>
+
+              <div class="settings-field full-width">
+                <label for="systemDescription"> System Description </label>
+
+                <textarea id="systemDescription" rows="4" readonly></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- BUSINESS INFORMATION -->
+
+          <div class="settings-card">
+            <div class="settings-card-header">
+              <div>
+                <h2>Business Information</h2>
+
+                <p>Manage your registered business details.</p>
+              </div>
+
+              <span class="settings-badge business-badge"> BUSINESS </span>
+            </div>
+
+            <div class="settings-grid">
+              <div class="settings-field">
+                <label for="businessName"> Business Name </label>
+
+                <input type="text" id="businessName" readonly />
+              </div>
+
+              <div class="settings-field">
+                <label for="businessPhone"> Business Phone </label>
+
+                <input type="tel" id="businessPhone" readonly />
+              </div>
+
+              <div class="settings-field">
+                <label for="businessEmail"> Business Email </label>
+
+                <input type="email" id="businessEmail" readonly />
+              </div>
+
+              <div class="settings-field">
+                <label for="businessAddress"> Business Address </label>
+
+                <input type="text" id="businessAddress" readonly />
+              </div>
+            </div>
+          </div>
+
+          <!-- SETTINGS ACTION BUTTONS -->
+
+          <div class="settings-actions boss-only" id="settingsActions">
+            <button
+              type="button"
+              id="editSystemInformation"
+              class="settings-edit-btn"
+            >
+              ✎ Edit Information
+            </button>
+
+            <button
+              type="button"
+              id="saveSystemInformation"
+              class="settings-save-btn"
+              hidden
+            >
+              ✓ Save Changes
+            </button>
+
+            <button
+              type="button"
+              id="cancelSystemInformation"
+              class="settings-cancel-btn"
+              hidden
+            >
+              Cancel
+            </button>
+          </div>
+
+          <div
+            id="systemSettingsMessage"
+            class="settings-message"
+            aria-live="polite"
+          ></div>
+
+          <!-- SECURITY INFORMATION -->
+
+          <div class="settings-security-card">
+            <div class="security-icon">🔐</div>
+
+            <div>
+              <h3>System Security</h3>
+
+              <p>
+                Your financial system is protected by account authentication and
+                role-based access permissions. Only authorized users can modify
+                system information.
+              </p>
+            </div>
+
+            <span class="security-status"> PROTECTED </span>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- =====================================
+     DASHBOARD JAVASCRIPT
+====================================== -->
+
+    <script src="dashboard.js"></script>
+  </body>
+</html>

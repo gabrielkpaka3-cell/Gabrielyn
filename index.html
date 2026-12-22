@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GABRIELYN D.T. FINANCIAL SYSTEM</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="login-container">
+      <div class="login-card">
+        <div class="logo">GDT</div>
+
+        <h1>GABRIELYN D.T.</h1>
+        <h2>FINANCIAL SYSTEM</h2>
+
+        <p class="subtitle">Ma. Finda & Sons Printing Press</p>
+
+        <div class="login-options">
+          <button class="login-option" onclick="showLogin('BOSS')">
+            <span class="login-icon">👑</span>
+            <span>
+              <strong>Gabriel Login</strong>
+              <small>Boss Account</small>
+            </span>
+          </button>
+
+          <button class="login-option" onclick="showLogin('ACCOUNTANT')">
+            <span class="login-icon">💼</span>
+            <span>
+              <strong>Diamond Login</strong>
+              <small>Accountant Account</small>
+            </span>
+          </button>
+        </div>
+
+        <form id="loginForm" class="login-form" hidden>
+          <h3 id="loginTitle">Account Login</h3>
+
+          <input type="hidden" id="role" name="role" />
+
+          <label for="username">Username</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder="Enter username"
+            required
+          />
+
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter password"
+            required
+          />
+
+          <button type="submit" class="login-button">Login</button>
+
+          <p id="loginMessage"></p>
+        </form>
+
+        <footer>
+          <p>Secure Financial Management System</p>
+          <p>© 2026 GABRIELYN D.T.</p>
+        </footer>
+      </div>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
